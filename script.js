@@ -1,127 +1,82 @@
-// 1. Лічильник назад
+// 1. const square = memorize(n => n * n);
 
-// const counter = createDownCounter(3);
-// counter(); 
-// counter(); 
-// counter(); 
-// counter(); 
-// counter(); 
+// square(2); рахує 
+// square(2); кеш
+// square(2); кеш
+// square(3); рахує
+// square(3); кеш
+// square(2); кеш
 
-function createDownCounter(number){
-  return function(){
-    if (number === 0){
-      return 0;
+function memorize(fn) {
+  let cookie = [];
+  let cookieSquare = [];
+
+  return function(n) {
+    const index = cookie.indexOf(n);
+
+    if (index !== -1) {
+      console.log('кеш')
+      return cookieSquare[index];
     } else {
-      number = number - 1; 
-      return number;
+      const result = fn(n);
+      cookie.push(n);
+      cookieSquare.push(result);
+      console.log('рахує')
+      return result;
     }
   }
 }
 
-const counter = createDownCounter(5);
+const square = memorize(n => n ** 2);
 
-// console.log(counter())
-// console.log(counter())
-// console.log(counter())
-// console.log(counter())
-// console.log(counter())
-// console.log(counter())
-
-
-
-// 2. Запам’ятати останнє значення
+// square(2);
+// square(2);
+// square(2);
+// square(3);
+// square(3);
+// square(2);
 
 
-// const remember = createMemory();
-// remember(5);
-// remember(10);
-// remember();
 
-function createMemory(number){
-  let lastValue = number
 
-  return function(newValue){
-    if(newValue !== undefined){
-      lastValue = newValue;
+
+
+// 2. const temp = createTempValue(5000);
+
+// temp.set(5);
+// temp.get();
+
+// temp.get();
+
+function createTempValue(delay) {
+  let value = null;
+  let timeoutId = null;
+
+  return {
+    set(newValue) {
+      value = newValue;
+
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+
+      timeoutId = setTimeout(() => {
+        value = null;
+        timeoutId = null;
+      }, delay);
+    },
+
+    get() {
+      return value;
     }
-
-    return lastValue;
-  }
+  };
 }
 
-const memory = createMemory(10);
+const temp = createTempValue(5000);
 
-// console.log(memory(5));
-// console.log(memory(10));
-// console.log(memory(7));
-// console.log(memory(2));
-// console.log(memory());
-// console.log(memory(67));
-// console.log(memory(5));
-// console.log(memory());
+temp.set(5);
+console.log(temp.get());
 
-
-// 3. const toggle = createToggle();
-// toggle(); 
-// toggle(); 
-// toggle(); 
-
-function createToggle(){
-  let btn = false;
-  return function(){
-    btn = !btn;
-    return btn
-  }
-}
-
-const toggle = createToggle()
-
-// console.log(toggle())
-// console.log(toggle())
-// console.log(toggle())
-// console.log(toggle())
-
-
-// 4. const fn = limitCalls(3);
-// fn();
-// fn();
-// fn();
-// fn();
-
-function limitCalls(number){
-  return function(){
-    if(number === 0){
-      console.log('limit reached');
-    }else{
-      number -= 1;
-      console.log('ok')
-    }
-  }
-}
-
-// const fn = limitCalls(3);
-// fn();
-// fn();
-// fn();
-// fn();
-
-
-// 5. Генератор ID :-)
-// const nextId = createIdGenerator();
-// nextId();
-// nextId();
-// nextId();
-
-function createIdGenerator(){
-  let id = 0;
-  return function(){
-    id += 1;
-    console.log(id);
-  }
-}
-
-const nextId = createIdGenerator();
-nextId();
-nextId();
-nextId();
-nextId();
+setTimeout(() => {
+  console.log(temp.get());
+}, 5001);
