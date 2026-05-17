@@ -1,77 +1,89 @@
-// byLetter('Hello') 
+// 1. 
 
-function byLetter(word){
-  if(word.length === 0) return;
+// for (var i = 1; i <= 3; i++) {
+//     setTimeout(() => console.log(i), 0);
+// }
 
-  console.log(word[0])
+// for (let i = 1; i <= 3; i++) {
+//     setTimeout(() => console.log(i), 0);
+// }
+// Чому різні результати?
 
-  return byLetter(word.slice(1))
+// Різні області видимості у var та let
+
+
+// 2. const add = createAdder();
+// add(5); // 5
+// add(3); // 8
+// add(2); // 10
+
+function createAdder(){
+  let sum = 0
+
+  return function(number){
+    return sum += number;
+  }
 }
 
+const n = createAdder();
+
+// console.log(n(5))
+// console.log(n(4))
+// console.log(n(2))
+// console.log(n(10))
 
 
-// sumDigits(1234) → 10
+// 3. const inRange = createRange(10, 20);
+// inRange(15); // true
+// inRange(25); // false
 
-function sumDigits(sum = 0, digits){
-  let arr = [...digits];
+function createRange(start, end){
 
-  if(arr.length === 0) return sum;
-
-  let firstdigit = Number(arr.shift());
-  let remainDigits = arr.join('');
-
-  return sumDigits(sum + firstdigit, remainDigits)
-}
-
-
-// flatten([1, [2,3], 4]) → [1,2,3,4]
-
-function flatten(arr) {
-  let result = [];
-
-  for (let i = 0; i < arr.length; i++) {
-    if (Array.isArray(arr[i])) {
-      result.push(...flatten(arr[i]));
-    } else {
-      result.push(arr[i]);
+  return function(searchableElement){
+    if(start <= searchableElement && end >= searchableElement){
+      return true
+    }else{
+      return false
     }
   }
-
-  return result;
 }
 
-// console.log(flatten([1, [2, [2, [5, 7]]], 4]))
+const inRange = createRange(10, 20)
+
+// console.log(inRange(15))
+// console.log(inRange(2))
+// console.log(inRange(9))
+// console.log(inRange(20))
+// console.log(inRange(35))
 
 
 
-// findMin([5,2,8,1]) → 1
+// const bank = createBank(100);
 
-function findMin(arr){
-  if(arr.length === 0) return false;
-  if(arr.length === 1) return arr[0];
+// bank.deposit(50);
+// bank.withdraw(30);
+// bank.getBalance();
 
-  if(arr[0] < arr[1]){
-    arr.splice(1, 1);
-  }else{
-    arr.shift()
+function createBank(bill){
+  return {
+    deposit(number){
+      bill += number;
+    },
+    withdraw(number){
+      if(number > bill){
+        console.log("out of the balance")
+      }else{
+        bill -= number
+      }
+    },
+    getBalance(){
+      console.log(bill)
+    }
   }
-
-  return findMin(arr)
 }
 
+const bank = createBank(100);
 
-// countOccurrences([1,2,2,3,2], 2) → 3 
-
-function countOccurrences(arr, number, occurence = 0){
-  if(arr.length === 0) return occurence;
-
-  const firstEl = arr.shift();
-
-  if(firstEl === number){
-    occurence += 1;
-  }
-
-  return countOccurrences(arr, number, occurence)
-}
-
-console.log(countOccurrences([1,2,2,3,2], 2))
+bank.deposit(50)
+bank.withdraw(151)
+bank.getBalance();
