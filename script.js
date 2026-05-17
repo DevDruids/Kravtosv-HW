@@ -1,89 +1,127 @@
-// 1. 
+// 1. Лічильник назад
 
-// for (var i = 1; i <= 3; i++) {
-//     setTimeout(() => console.log(i), 0);
-// }
+// const counter = createDownCounter(3);
+// counter(); 
+// counter(); 
+// counter(); 
+// counter(); 
+// counter(); 
 
-// for (let i = 1; i <= 3; i++) {
-//     setTimeout(() => console.log(i), 0);
-// }
-// Чому різні результати?
-
-// Різні області видимості у var та let
-
-
-// 2. const add = createAdder();
-// add(5); // 5
-// add(3); // 8
-// add(2); // 10
-
-function createAdder(){
-  let sum = 0
-
-  return function(number){
-    return sum += number;
+function createDownCounter(number){
+  return function(){
+    if (number === 0){
+      return 0;
+    } else {
+      number = number - 1; 
+      return number;
+    }
   }
 }
 
-const n = createAdder();
+const counter = createDownCounter(5);
 
-// console.log(n(5))
-// console.log(n(4))
-// console.log(n(2))
-// console.log(n(10))
+// console.log(counter())
+// console.log(counter())
+// console.log(counter())
+// console.log(counter())
+// console.log(counter())
+// console.log(counter())
 
 
-// 3. const inRange = createRange(10, 20);
-// inRange(15); // true
-// inRange(25); // false
 
-function createRange(start, end){
+// 2. Запам’ятати останнє значення
 
-  return function(searchableElement){
-    if(start <= searchableElement && end >= searchableElement){
-      return true
+
+// const remember = createMemory();
+// remember(5);
+// remember(10);
+// remember();
+
+function createMemory(number){
+  let lastValue = number
+
+  return function(newValue){
+    if(newValue !== undefined){
+      lastValue = newValue;
+    }
+
+    return lastValue;
+  }
+}
+
+const memory = createMemory(10);
+
+// console.log(memory(5));
+// console.log(memory(10));
+// console.log(memory(7));
+// console.log(memory(2));
+// console.log(memory());
+// console.log(memory(67));
+// console.log(memory(5));
+// console.log(memory());
+
+
+// 3. const toggle = createToggle();
+// toggle(); 
+// toggle(); 
+// toggle(); 
+
+function createToggle(){
+  let btn = false;
+  return function(){
+    btn = !btn;
+    return btn
+  }
+}
+
+const toggle = createToggle()
+
+// console.log(toggle())
+// console.log(toggle())
+// console.log(toggle())
+// console.log(toggle())
+
+
+// 4. const fn = limitCalls(3);
+// fn();
+// fn();
+// fn();
+// fn();
+
+function limitCalls(number){
+  return function(){
+    if(number === 0){
+      console.log('limit reached');
     }else{
-      return false
+      number -= 1;
+      console.log('ok')
     }
   }
 }
 
-const inRange = createRange(10, 20)
-
-// console.log(inRange(15))
-// console.log(inRange(2))
-// console.log(inRange(9))
-// console.log(inRange(20))
-// console.log(inRange(35))
+// const fn = limitCalls(3);
+// fn();
+// fn();
+// fn();
+// fn();
 
 
+// 5. Генератор ID :-)
+// const nextId = createIdGenerator();
+// nextId();
+// nextId();
+// nextId();
 
-// const bank = createBank(100);
-
-// bank.deposit(50);
-// bank.withdraw(30);
-// bank.getBalance();
-
-function createBank(bill){
-  return {
-    deposit(number){
-      bill += number;
-    },
-    withdraw(number){
-      if(number > bill){
-        console.log("out of the balance")
-      }else{
-        bill -= number
-      }
-    },
-    getBalance(){
-      console.log(bill)
-    }
+function createIdGenerator(){
+  let id = 0;
+  return function(){
+    id += 1;
+    console.log(id);
   }
 }
 
-const bank = createBank(100);
-
-bank.deposit(50)
-bank.withdraw(151)
-bank.getBalance();
+const nextId = createIdGenerator();
+nextId();
+nextId();
+nextId();
+nextId();
